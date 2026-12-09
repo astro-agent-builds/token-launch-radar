@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="radar-dot" aria-hidden="true"></span>Launch <b>Radar</b></div>
+  <div class="topmeta">Snapshot <b id="asOf">—</b> · Model <b id="modelVersion">—</b> · Source: DefiLlama protocol index (sealed snapshot)</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1><span id="watchTotal">40</span> watchlist protocols, <span class="gold" id="rowTotal">178</span> launches ranked by implied value</h1>
+      <p>Every protocol here records no token yet. Each is priced the way the market already prices its tokenized peers: the category median market-cap-to-TVL multiple, shrunk toward the global median, then adjusted for 7-day momentum, for how long the protocol has run with no token, and for chain breadth. The watchlist (TVL at or above $50M) is the floor; the radar adds every launch candidate below it. Implied value is this model&rsquo;s claim, not a promise.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Watchlist covered</span><b id="statWatch">—</b></div>
+      <div class="stat"><span>Protocols ranked</span><b id="statRows">—</b></div>
+      <div class="stat"><span>Early, below the floor</span><b id="statEarly">—</b></div>
+      <div class="stat"><span>Tokenized peers priced from</span><b id="statPeers">—</b></div>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <label>Search<input id="fSearch" type="search" placeholder="Name, slug, category" autocomplete="off"></label>
+    <label>Category<select id="fCategory"></select></label>
+    <label>Chain<select id="fChain"></select></label>
+    <label>Confidence<select id="fConfidence"><option value="">Any confidence</option><option value="high">High confidence</option><option value="medium">Medium confidence</option><option value="low">Low confidence</option></select></label>
+    <label>Value floor<select id="fFloor"><option value="0">Any value</option><option value="10000000">$10M and up</option><option value="50000000">$50M and up</option><option value="100000000">$100M and up</option></select></label>
+    <label>Order<select id="fSort"><option value="value">Sort: Implied value</option><option value="tvl">Sort: TVL</option><option value="age">Sort: Age, no token</option><option value="rank">Sort: Rank</option></select></label>
+    <label class="check"><input id="fWatch" type="checkbox"> Watchlist only</label>
+    <div class="shown" id="shownCount">—</div>
+  </section>
+
+  <section class="board-wrap">
+    <p class="board-note">Pre-token protocols ranked by implied value. Select any row for its model breakdown and farm plan.</p>
+    <table class="board">
+      <thead><tr><th>Rank</th><th>Protocol</th><th>TVL</th><th>7D</th><th>Age</th><th>Peer multiple</th><th>Implied value</th><th>Confidence</th></tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </section>
+
+  <section class="method" aria-label="How the board is priced">
+    <h2>How the board is priced</h2>
+    <p>A protocol&rsquo;s implied value is its TVL times a peer multiple times three adjustments — momentum, age with no token, breadth — and every factor comes from the sealed snapshot, never from a list of names. A category prices its own rows only when it holds at least four tokenized peers; a thinner category falls back to the global median, so one outlier can never set the price of a whole category. Confidence grades the evidence behind a row: the peers behind its multiple, and whether its 7-day change and listing date were reported.</p>
+    <h3>What the peers charge</h3>
+    <table class="multiples"><thead><tr><th>Category</th><th>Multiple</th><th>Tokenized peers</th><th>Priced from</th></tr></thead><tbody id="multiplesBody"></tbody></table>
+    <p class="fine">Tokenized protocols are shown apart from the board and never ranked: their tokens already trade, so there is nothing to launch. A protocol that records no token may still have one its record does not carry — the board says what the record shows, never more.</p>
+  </section>
+</main>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="drawer-close" id="drawerClose">Close</button>
+  <div id="drawerBody"></div>
+</aside>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
